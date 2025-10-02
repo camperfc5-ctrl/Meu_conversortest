@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Moedas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 370px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0c5fd6;
+    }
+    .resultado {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .fonte {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #555;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Conversor de Moedas</h1>
+
+    <input type="number" id="valor" placeholder="Digite o valor" />
+
+    <select id="de">
+      <option value="BRL">🇧🇷 Real (BRL)</option>
+      <option value="USD">🇺🇸 Dólar (USD)</option>
+      <option value="EUR">🇪🇺 Euro (EUR)</option>
+      <option value="GBP">🇬🇧 Libra (GBP)</option>
+    </select>
+
+    <select id="para">
+      <option value="USD">🇺🇸 Dólar (USD)</option>
+      <option value="BRL">🇧🇷 Real (BRL)</option>
+      <option value="EUR">🇪🇺 Euro (EUR)</option>
+      <option value="GBP">🇬🇧 Libra (GBP)</option>
+    </select>
+
+    <button onclick="converter()">Converter</button>
+
+    <div class="resultado" id="resultado">Resultado aparecerá aqui</div>
+
+    <div class="fonte">
+      <strong>Taxas fixas usadas (01/10/2025):</strong><br>
+      • 1 USD = 5.3313 BRL — Fonte: Investing.com<br>
+      • 1 EUR = 6.2264 BRL — Fonte: European Central Bank<br>
+      • 1 GBP = 7.1836 BRL — Fonte: Investing.com
+    </div>
+  </div>
+
+  <script>
+    // Taxas fixas de 01/10/2025
+    const taxas = {
+      BRL: 1,
+      USD: 5.3313,
+      EUR: 6.2264,
+      GBP: 7.1836
+    };
+
+    function converter() {
+      let valor = parseFloat(document.getElementById("valor").value);
+      let de = document.getElementById("de").value;
+      let para = document.getElementById("para").value;
+
+      if (isNaN(valor) || valor <= 0) {
+        document.getElementById("resultado").innerText = "Digite um valor válido.";
+        return;
+      }
+
+      // Converter primeiro para BRL
+      let emBRL = valor * taxas[de];
+
+      // Depois converter para moeda alvo
+      let convertido = emBRL / taxas[para];
+
+      // Mostrar resultado
+      document.getElementById("resultado").innerText =
+        valor + " " + de + " = " + convertido.toFixed(2) + " " + para;
+    }
+  </script>
+</body>
+</html>
